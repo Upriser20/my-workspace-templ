@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Strike - Ultimate Battle Royale Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px; /* Account for fixed header height */
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #0077ff;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 119, 255, 0.2);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #0077ff, #00aaff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 119, 255, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .logo-dot {
+            color: #0077ff;
+            font-size: 2.5rem;
+            margin-left: 2px;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 5px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a i {
+            margin-right: 8px;
+        }
+        
+        nav ul li a:hover {
+            color: #0077ff;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: #0077ff;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(45deg, #0077ff, #00aaff);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 119, 255, 0.3);
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 119, 255, 0.4);
+        }
+        
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-left: 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 80px;
+            text-align: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        #hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 40, 80, 0.85), rgba(0, 20, 40, 0.9));
+            z-index: -1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #0077ff, #00aaff, #0077ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 119, 255, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #ddd;
+            line-height: 1.6;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            background: rgba(0, 50, 100, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            width: 180px;
+            border: 1px solid rgba(0, 119, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #00aaff;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        
+        .feature p {
+            font-size: 0.9rem;
+            color: #aaddff;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .hero-btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #0077ff, #00aaff);
+            color: white;
+            border: none;
+            box-shadow: 0 0 20px rgba(0, 119, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(0, 119, 255, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #0077ff;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 119, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        /* About Us Section */
+        .about-us {
+            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .about-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .about-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #0077ff, #00aaff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #ddd;
+        }
+        
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00aaff;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #aaddff;
+        }
+        
+        /* 3D Carousel */
+        .carousel-container {
+            flex: 1;
+            perspective: 1000px;
+            min-width: 300px;
+            height: 400px;
+            position: relative;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+        
+        .carousel-item {
+            position: absolute;
+            width: 280px;
+            height: 350px;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s, opacity 0.5s;
+        }
+        
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 30, 60, 0.8);
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .carousel-caption h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #00aaff;
+        }
+        
+        .carousel-caption p {
+            font-size: 0.9rem;
+            color: #aaddff;
+        }
+        
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 119, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-dot.active {
+            background: #0077ff;
+            transform: scale(1.3);
+        }
+        
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 30, 60, 0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-arrow:hover {
+            background: rgba(0, 119, 255, 0.9);
+        }
+        
+        .carousel-arrow.prev {
+            left: 10px;
+        }
+        
+        .carousel-arrow.next {
+            right: 10px;
+        }
+        
+        /* Preview Section */
+        .preview {
+            padding: 100px 0;
+            min-height: 100vh;
+        }
+        
+        .preview-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-subtitle {
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #aaddff;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .preview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .preview-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #ddd;
+        }
+        
+        .preview-text p {
+            margin-bottom: 25px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-list i {
+            color: #00aaff;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+        
+        /* Video Showcase */
+        .video-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .video-card {
+            background: rgba(0, 30, 60, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 119, 255, 0.8);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .play-btn i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .play-btn:hover {
+            background: rgba(0, 119, 255, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #00aaff;
+        }
+        
+        .video-desc {
+            font-size: 0.95rem;
+            color: #aaddff;
+            line-height: 1.6;
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: #88bbee;
+            font-size: 0.9rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: rgba(0, 40, 80, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .cta-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #aaddff;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* FAQs Section */
+        .faqs {
+            padding: 100px 0;
+            min-height: 100vh;
+        }
+        
+        .faqs-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .search-box {
+            background: rgba(0, 30, 60, 0.3);
+            border-radius: 50px;
+            padding: 15px 25px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(0, 119, 255, 0.3);
+            position: relative;
+            z-index: 5;
+        }
+        
+        .search-box i {
+            color: #00aaff;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            width: 100%;
+            outline: none;
+        }
+        
+        .search-box input::placeholder {
+            color: #88bbee;
+        }
+        
+        .faq-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .category-btn {
+            background: rgba(0, 50, 100, 0.3);
+            color: #aaddff;
+            border: 1px solid rgba(0, 119, 255, 0.3);
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .category-btn i {
+            font-size: 0.9rem;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: linear-gradient(45deg, #0077ff, #00aaff);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);
+        }
+        
+        .faq-item {
+            background: rgba(0, 30, 60, 0.3);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 119, 255, 0.2);
+            position: relative;
+            z-index: 5;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .faq-question i {
+            color: #00aaff;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: #ddd;
+            line-height: 1.6;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 20px 20px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0, 40, 80, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .ranking-table th {
+            background: rgba(0, 70, 140, 0.4);
+            padding: 15px;
+            text-align: left;
+            color: #00aaff;
+        }
+        
+        .ranking-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(0, 119, 255, 0.2);
+        }
+        
+        .ranking-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .ranking-table tr:hover {
+            background: rgba(0, 50, 100, 0.3);
+        }
+        
+        .rank-legend {
+            background: linear-gradient(45deg, #7d3c98, #c0392b);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .help-section {
+            background: rgba(0, 40, 80, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 60px;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .help-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #00aaff;
+        }
+        
+        .help-desc {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #aaddff;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-option {
+            background: rgba(0, 50, 100, 0.3);
+            border: 1px solid rgba(0, 119, 255, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-option:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 50, 100, 0.5);
+        }
+        
+        .contact-option i {
+            font-size: 2rem;
+            color: #00aaff;
+            margin-bottom: 15px;
+        }
+        
+        .contact-option h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .contact-option p {
+            font-size: 0.9rem;
+            color: #aaddff;
+        }
+        
+        /* Footer Section */
+        footer {
+            background: linear-gradient(to bottom, #0a0a1a, #050510);
+            border-top: 2px solid #0077ff;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+        
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #00aaff;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #0077ff;
+        }
+        
+        .footer-col p {
+            color: #aaddff;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin: 12px 0;
+        }
+        
+        .footer-links a {
+            color: #aaddff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-right: 10px;
+            font-size: 0.8rem;
+            color: #0077ff;
+        }
+        
+        .footer-links a:hover {
+            color: #0077ff;
+            transform: translateX(5px);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 119, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: #0077ff;
+            transform: translateY(-5px);
+        }
+        
+        .social-icon i {
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .footer-newsletter form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .footer-newsletter input {
+            padding: 12px 15px;
+            border-radius: 5px;
+            border: 1px solid rgba(0, 119, 255, 0.3);
+            background: rgba(0, 30, 60, 0.3);
+            color: white;
+            outline: none;
+        }
+        
+        .footer-newsletter input::placeholder {
+            color: #88bbee;
+        }
+        
+        .footer-newsletter button {
+            background: linear-gradient(45deg, #0077ff, #00aaff);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .footer-newsletter button:hover {
+            background: linear-gradient(45deg, #00aaff, #0077ff);
+        }
+        
+        .footer-bottom {
+            margin-top: 50px;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 119, 255, 0.2);
+        }
+        
+        .footer-bottom p {
+            color: #88bbee;
+            font-size: 0.9rem;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .payment-methods i {
+            font-size: 1.8rem;
+            color: #88bbee;
+        }
+        
+        /* Section visibility */
+        section {
+            display: none;
+            position: relative;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        #home {
+            display: block;
+        }
+        
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 20px 0;
+                border-top: 2px solid #0077ff;
+                z-index: 1001;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+                text-align: center;
+            }
+            
+            .nav-btn {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .features {
+                flex-wrap: wrap;
+            }
+            
+            .video-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            /* Mobile carousel behavior */
+            .carousel-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 1002;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.5s ease;
+            }
+            
+            .carousel-container.mobile-visible {
+                opacity: 1;
+                pointer-events: all;
+            }
+            
+            .carousel-close {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background: rgba(0, 119, 255, 0.7);
+                color: white;
+                border: none;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                font-size: 1.2rem;
+                cursor: pointer;
+                z-index: 1003;
+            }
+            
+            /* Adjust carousel for mobile */
+            .carousel-container .carousel {
+                transform: scale(0.9);
+            }
+            
+            .carousel-container .carousel-item {
+                width: 250px;
+                height: 320px;
+            }
+            
+            /* FAQ categories on mobile */
+            .faq-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature {
+                width: 140px;
+                padding: 15px;
+            }
+            
+            .feature i {
+                font-size: 2rem;
+            }
+            
+            .about-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .carousel-container .carousel-item {
+                width: 220px;
+                height: 280px;
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+        }
+        
+        /* Responsive Design for larger screens */
+        @media (max-width: 992px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            
+            .carousel-container {
+                width: 100%;
+                max-width: 500px;
+            }
+            
+            .preview-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-showcase {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-option {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1 class="logo-text">BLOOD STRIKE<span class="logo-dot">.</span></h1>
+            </div>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home" class="nav-link" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-users"></i> About Us</a></li>
+                    <li><a href="#preview" class="nav-link" data-section="preview"><i class="fas fa-play-circle"></i> Preview</a></li>
+                    <li><a href="#faqs" class="nav-link" data-section="faqs"><i class="fas fa-question-circle"></i> FAQs</a></li>
+                    <li>
+                        <button class="nav-btn">Play Now</button>
+                    </li>
+                </ul>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Home Section -->
+    <section id="home" class="hero active">
+        <div id="video-container">
+            <video autoplay muted loop id="hero-video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-blue-lights-in-the-dark-7797-large.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">BLOOD STRIKE</h1>
+            <p class="hero-subtitle">Enter the ultimate battle royale experience where only the strongest survive. Drop into massive maps with your squad, scavenge for weapons and gear, and fight to be the last team standing. With dynamic weather, realistic ballistics, and constantly shrinking play zones, every match is a new challenge. Rank up, unlock exclusive gear, and prove your skills in the most intense combat scenarios.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h3>Squad Play</h3>
+                    <p>Team up with friends</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Rank System</h3>
+                    <p>Climb the leaderboards</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Huge Maps</h3>
+                    <p>Explore diverse terrain</p>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <button class="hero-btn btn-primary">Download Now</button>
+                <button class="hero-btn btn-secondary">Watch Trailer</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Us Section -->
+    <section id="about" class="about-us">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title">About Blood Strike</h2>
+                <p class="about-text">Blood Strike is the ultimate battle royale experience that redefines mobile gaming. Developed by a team of passionate gamers, our mission is to deliver heart-pounding action, strategic gameplay, and stunning visuals in a free-to-play package.</p>
+                
+                <p class="about-text">Since our launch in 2022, we've been committed to creating the most engaging and balanced battle royale experience. With regular updates, new content, and a dedicated community, Blood Strike continues to evolve and set new standards for mobile gaming.</p>
+                
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">10M+</div>
+                        <div class="stat-label">Players</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Weapons</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Maps</div>
+                    </div>
+                </div>
+                
+                <button class="hero-btn btn-primary" id="view-carousel-btn">View Game Gallery</button>
+            </div>
+            
+            <div class="carousel-container" id="carousel-container">
+                <button class="carousel-close" id="carousel-close">
+                    <i class="fas fa-times"></i>
+                </button>
+                
+                <div class="carousel" id="carousel">
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Gameplay Image 1">
+                        <div class="carousel-caption">
+                            <h3>Intense Battle Royale</h3>
+                            <p>100 players fight for survival</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Gameplay Image 2">
+                        <div class="carousel-caption">
+                            <h3>Stunning Environments</h3>
+                            <p>Explore diverse landscapes</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Gameplay Image 3">
+                        <div class="carousel-caption">
+                            <h3>Weapon Customization</h3>
+                            <p>Create your perfect loadout</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Gameplay Image 4">
+                        <div class="carousel-caption">
+                            <h3>Squad Gameplay</h3>
+                            <p>Team up with friends</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&auto=format&fit=crop&w=1734&q=80" alt="Gameplay Image 5">
+                        <div class="carousel-caption">
+                            <h3>Ranked Mode</h3>
+                            <p>Compete for the top spot</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-arrow prev" id="prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-arrow next" id="next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="carousel-nav" id="carousel-nav">
+                    <div class="carousel-dot active" data-index="0"></div>
+                    <div class="carousel-dot" data-index="1"></div>
+                    <div class="carousel-dot" data-index="2"></div>
+                    <div class="carousel-dot" data-index="3"></div>
+                    <div class="carousel-dot" data-index="4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Preview Section -->
+    <section id="preview" class="preview">
+        <div class="preview-container">
+            <h2 class="section-title">Game Preview</h2>
+            <p class="section-subtitle">Experience the thrill of battle royale with stunning visuals and intense gameplay</p>
+            
+            <div class="preview-content">
+                <div class="preview-text">
+                    <p>Blood Strike redefines mobile battle royale with its cutting-edge graphics, realistic weapon mechanics, and immersive environments. Each match is a unique experience where strategy, skill, and teamwork determine victory.</p>
+                    
+                    <p>Our game engine delivers console-quality visuals optimized for mobile devices, with dynamic lighting, realistic physics, and detailed environments that respond to gameplay. From dense urban landscapes to open rural areas, every map offers distinct tactical opportunities.</p>
+                    
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> <span>100 players per match with last-team-standing gameplay</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Realistic ballistics and weapon customization system</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Dynamic weather system that affects gameplay</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Regular content updates with new maps, weapons, and modes</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Robust anti-cheat system for fair competitive play</span></li>
+                    </ul>
+                </div>
+                
+                <div class="preview-text">
+                    <p>The game features an extensive progression system with hundreds of cosmetic items, weapon skins, and character customization options. Our seasonal battle pass offers exclusive rewards and challenges to keep the gameplay experience fresh and engaging.</p>
+                    
+                    <p>Blood Strike's ranked mode provides a competitive environment for skilled players to test their abilities and climb the global leaderboards. With dedicated servers worldwide, we ensure low-latency gameplay regardless of your location.</p>
+                    
+                    <p>Accessibility features include customizable controls, multiple sensitivity options, and visual aids for color-blind players. We're committed to making Blood Strike enjoyable for all gamers, regardless of their experience level or physical abilities.</p>
+                </div>
+            </div>
+            
+            <!-- Video Showcase -->
+            <h3 class="section-title" style="font-size: 2.2rem; text-align: center;">Gameplay Showcase</h3>
+            <div class="video-showcase">
+                <div class="video-card">
+                    <div class="video-container">
+                        <video poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-hand-holding-a-game-control-48275-large.mp4" type="video/mp4">
+                        </video>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h4 class="video-title">Intense Squad Combat</h4>
+                        <p class="video-desc">Watch as a coordinated squad strategically maneuvers through urban terrain to claim victory in ranked play.</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-clock"></i> 4:32</span>
+                            <span><i class="fas fa-eye"></i> 2.4M views</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-container">
+                        <video poster="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-young-man-playing-video-game-48276-large.mp4" type="video/mp4">
+                        </video>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h4 class="video-title">Weapon Customization</h4>
+                        <p class="video-desc">Explore the deep weapon modification system that allows players to create their perfect loadout.</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-clock"></i> 3:15</span>
+                            <span><i class="fas fa-eye"></i> 1.8M views</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-container">
+                        <video poster="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-gamer-playing-online-48279-large.mp4" type="video/mp4">
+                        </video>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h4 class="video-title">Ranked Gameplay</h4>
+                        <p class="video-desc">High-level competitive play showcasing advanced tactics and teamwork in the ranked mode.</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-clock"></i> 5:47</span>
+                            <span><i class="fas fa-eye"></i> 3.1M views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="stats">
+                <h3 class="section-title" style="font-size: 2.2rem;">By The Numbers</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">10M+</div>
+                        <div class="stat-label">Active Players</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">94%</div>
+                        <div class="stat-label">Positive Reviews</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Weapons</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Unique Maps</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Section -->
+            <div class="cta">
+                <h3 class="cta-title">Ready to Join the Battle?</h3>
+                <p class="cta-subtitle">Download Blood Strike today and experience the ultimate mobile battle royale game</p>
+                <div class="cta-buttons">
+                    <button class="hero-btn btn-primary">Download Now</button>
+                    <button class="hero-btn btn-secondary">Watch Trailer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQs Section -->
+    <section id="faqs" class="faqs">
+        <div class="faqs-container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Find answers to common questions about Blood Strike gameplay, features, and technical support</p>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for questions or keywords...">
+            </div>
+            
+            <div class="faq-categories">
+                <button class="category-btn active" data-category="all">
+                    <i class="fas fa-star"></i> All Questions
+                </button>
+                <button class="category-btn" data-category="gameplay">
+                    <i class="fas fa-gamepad"></i> Gameplay
+                </button>
+                <button class="category-btn" data-category="technical">
+                    <i class="fas fa-cogs"></i> Technical
+                </button>
+                <button class="category-btn" data-category="account">
+                    <i class="fas fa-user"></i> Account
+                </button>
+            </div>
+            
+            <div class="faq-list">
+                <div class="faq-item active" data-categories="gameplay">
+                    <div class="faq-question">
+                        <span>What is Blood Strike and how do I play?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Blood Strike is a tactical battle royale game where 100 players compete to be the last person or team standing. You'll parachute onto a large map, scavenge for weapons and equipment, and fight against other players while avoiding the shrinking play zone.</p>
+                        <p>To play, simply download the game, create an account, and complete the tutorial. The tutorial will teach you the basic controls, combat mechanics, and game objectives.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item active" data-categories="technical">
+                    <div class="faq-question">
+                        <span>What are the system requirements for Blood Strike?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Minimum Requirements:</strong></p>
+                        <ul>
+                            <li>Android 7.0 or iOS 12.0 and above</li>
+                            <li>3GB RAM</li>
+                            <li>2GB free storage space</li>
+                            <li>Stable internet connection</li>
+                        </ul>
+                        <p><strong>Recommended Requirements:</strong></p>
+                        <ul>
+                            <li>Android 10.0 or iOS 14.0 and above</li>
+                            <li>4GB RAM or more</li>
+                            <li>4GB free storage space</li>
+                            <li>High-speed internet connection</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item active" data-categories="gameplay">
+                    <div class="faq-question">
+                        <span>How does the ranking system work?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Blood Strike features a competitive ranking system with 8 tiers:</p>
+                        
+                        <table class="ranking-table">
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Division</th>
+                                    <th>RP Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Bronze</td>
+                                    <td>I - V</td>
+                                    <td>0 - 999</td>
+                                </tr>
+                                <tr>
+                                    <td>Silver</td>
+                                    <td>I - V</td>
+                                    <td>1000 - 1999</td>
+                                </tr>
+                                <tr>
+                                    <td>Gold</td>
+                                    <td>I - V</td>
+                                    <td>2000 - 2999</td>
+                                </tr>
+                                <tr>
+                                    <td>Platinum</td>
+                                    <td>I - V</td>
+                                    <td>3000 - 3999</td>
+                                </tr>
+                                <tr>
+                                    <td>Diamond</td>
+                                    <td>I - V</td>
+                                    <td>4000 - 4999</td>
+                                </tr>
+                                <tr>
+                                    <td>Master</td>
+                                    <td>I - V</td>
+                                    <td>5000 - 5999</td>
+                                </tr>
+                                <tr>
+                                    <td>Grandmaster</td>
+                                    <td>I - V</td>
+                                    <td>6000 - 6999</td>
+                                </tr>
+                                <tr class="rank-legend">
+                                    <td>Legend</td>
+                                    <td>—</td>
+                                    <td>7000+ (Top 500)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <p>Your rank is determined by your Rank Points (RP) which you earn based on your performance in ranked matches. Factors include placement, kills, assists, and damage dealt. At the end of each season, you'll receive rewards based on your highest achieved rank.</p>
+                        <p>The Legend tier is reserved for the top 500 players in each region. Unlike other tiers, Legend has no divisions and players are ranked by their RP total.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item active" data-categories="account">
+                    <div class="faq-question">
+                        <span>How do I create an account?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Creating a Blood Strike account is easy:</p>
+                        <ol>
+                            <li>Download and launch the game</li>
+                            <li>Tap on the "Sign Up" button on the login screen</li>
+                            <li>Enter your email address and create a password</li>
+                            <li>Verify your email address through the link sent to your inbox</li>
+                            <li>Complete your profile with a username and avatar</li>
+                        </ol>
+                        <p>You can also sign up using your Google, Facebook, or Apple ID for faster access.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item active" data-categories="technical">
+                    <div class="faq-question">
+                        <span>The game is lagging. How can I improve performance?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If you're experiencing lag or performance issues, try these solutions:</p>
+                        <ul>
+                            <li>Close other apps running in the background</li>
+                            <li>Lower the graphics settings in the game options</li>
+                            <li>Ensure you have a stable internet connection</li>
+                            <li>Clear the game cache from your device settings</li>
+                            <li>Restart your device to free up memory</li>
+                            <li>Make sure your device meets the minimum system requirements</li>
+                        </ul>
+                        <p>If problems persist, contact our support team for further assistance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item active" data-categories="gameplay">
+                    <div class="faq-question">
+                        <span>How do I form a squad with friends?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To play with friends:</p>
+                        <ol>
+                            <li>Add friends using their Player ID from the Friends menu</li>
+                            <li>Once they accept your request, they'll appear in your friends list</li>
+                            <li>From the lobby, invite friends to your team</li>
+                            <li>When your squad is assembled, select your game mode and start matching</li>
+                        </ol>
+                        <p>You can form squads of 2, 3, or 4 players depending on the game mode. Voice chat is available for squad communication during matches.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item active" data-categories="gameplay">
+                    <div class="faq-question">
+                        <span>What is the battle pass and how does it work?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The Blood Strike Battle Pass is a seasonal progression system that rewards players for playing the game. Each season lasts approximately 8-10 weeks.</p>
+                        <p><strong>Free Tier:</strong> All players can earn rewards like currency, crates, and cosmetics by leveling up their battle pass.</p>
+                        <p><strong>Premium Pass:</strong> For a small fee, players unlock additional rewards at each level including exclusive skins, emotes, and weapon designs.</p>
+                        <p>You earn battle pass XP by completing matches, daily missions, and weekly challenges. The more you play, the more rewards you earn!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item active" data-categories="account">
+                    <div class="faq-question">
+                        <span>How can I recover a lost account?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If you've lost access to your account:</p>
+                        <ol>
+                            <li>On the login screen, tap "Forgot Password"</li>
+                            <li>Enter the email address associated with your account</li>
+                            <li>Check your email for a password reset link</li>
+                            <li>Follow the instructions to create a new password</li>
+                        </ol>
+                        <p>If you no longer have access to the email associated with your account, contact our support team with as much information as possible about your account (username, previous purchases, etc.) so we can verify your ownership.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="help-section">
+                <h3 class="help-title">Still Need Help?</h3>
+                <p class="help-desc">Can't find the answer you're looking for? Please contact our support team for further assistance.</p>
+                
+                <div class="contact-options">
+                    <div class="contact-option">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Support</h3>
+                        <p>support@bloodstrike.com<br>Response within 24 hours</p>
+                    </div>
+                    
+                    <div class="contact-option">
+                        <i class="fas fa-comments"></i>
+                        <h3>Live Chat</h3>
+                        <p>Available daily<br>9:00 AM - 11:00 PM UTC</p>
+                    </div>
+                    
+                    <div class="contact-option">
+                        <i class="fas fa-book"></i>
+                        <h3>Knowledge Base</h3>
+                        <p>Guides & tutorials<br>For common issues</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>About Blood Strike</h3>
+                <p>Blood Strike is the ultimate mobile battle royale experience, featuring intense combat, stunning graphics, and endless customization options.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home" class="nav-link" data-section="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#preview" class="nav-link" data-section="preview"><i class="fas fa-chevron-right"></i> Game Preview</a></li>
+                    <li><a href="#faqs" class="nav-link" data-section="faqs"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> System Requirements</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Download</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Account Support</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report a Bug</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Community Guidelines</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates, events, and exclusive content.</p>
+                <div class="footer-newsletter">
+                    <form>
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-cc-apple-pay"></i>
+                <i class="fab fa-google-pay"></i>
+            </div>
+            <p>&copy; 2023 Blood Strike. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Cookie Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+        const carouselContainer = document.getElementById('carousel-container');
+        const viewCarouselBtn = document.getElementById('view-carousel-btn');
+        const carouselCloseBtn = document.getElementById('carousel-close');
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        
+        // Set active section
+        function setActiveSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update URL hash
+            window.location.hash = sectionId;
+            
+            // Scroll to the top of the section with offset for fixed header
+            const element = document.getElementById(sectionId);
+            const headerOffset = 90;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+            
+            // On mobile, hide carousel when navigating to other sections
+            if (isMobile && sectionId !== 'about') {
+                hideCarousel();
+            }
+        }
+        
+        // Handle nav link clicks
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                setActiveSection(sectionId);
+                
+                // Close mobile menu if open
+                if (navMenu.classList.contains('show')) {
+                    navMenu.classList.remove('show');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // Check URL hash on load
+        window.addEventListener('load', function() {
+            if (window.location.hash) {
+                const sectionId = window.location.hash.substring(1);
+                if (document.getElementById(sectionId)) {
+                    setActiveSection(sectionId);
+                }
+            }
+        });
+        
+        // Mobile menu toggle functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+            
+            // Change icon based on menu state
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navMenu.classList.contains('show')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Carousel functionality for mobile
+        function showCarousel() {
+            if (isMobile) {
+                carouselContainer.classList.add('mobile-visible');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function hideCarousel() {
+            if (isMobile) {
+                carouselContainer.classList.remove('mobile-visible');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Event listeners for carousel
+        if (viewCarouselBtn) {
+            viewCarouselBtn.addEventListener('click', showCarousel);
+        }
+        
+        if (carouselCloseBtn) {
+            carouselCloseBtn.addEventListener('click', hideCarousel);
+        }
+        
+        // Close carousel when clicking outside content
+        if (isMobile) {
+            carouselContainer.addEventListener('click', function(e) {
+                if (e.target === carouselContainer) {
+                    hideCarousel();
+                }
+            });
+        }
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '10px 0';
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                header.style.padding = '15px 0';
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+        
+        // 3D Carousel functionality
+        const carousel = document.getElementById('carousel');
+        const items = carousel.querySelectorAll('.carousel-item');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        let currentIndex = 0;
+        const totalItems = items.length;
+        const angle = 360 / totalItems;
+        
+        // Initialize carousel
+        function initCarousel() {
+            // Set initial transform for each item
+            items.forEach((item, index) => {
+                const rotation = index * angle;
+                item.style.transform = `rotateY(${rotation}deg) translateZ(300px)`;
+            });
+            
+            // Set initial active dot
+            updateDots();
+        }
+        
+        // Rotate carousel
+        function rotateCarousel() {
+            carousel.style.transform = `rotateY(${currentIndex * angle}deg)`;
+            updateDots();
+        }
+        
+        // Update active dot
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // Next slide
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalItems;
+            rotateCarousel();
+        }
+        
+        // Previous slide
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+            rotateCarousel();
+        }
+        
+        // Go to specific slide
+        function goToSlide(index) {
+            currentIndex = index;
+            rotateCarousel();
+        }
+        
+        // Event listeners
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.getAttribute('data-index'));
+                goToSlide(index);
+            });
+        });
+        
+        // Auto-rotate carousel
+        let autoRotate = setInterval(nextSlide, 4000);
+        
+        // Pause auto-rotation on hover
+        carousel.addEventListener('mouseenter', () => {
+            clearInterval(autoRotate);
+        });
+        
+        carousel.addEventListener('mouseleave', () => {
+            autoRotate = setInterval(nextSlide, 4000);
+        });
+        
+        // Initialize carousel on load
+        window.addEventListener('load', initCarousel);
+        
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // FAQ category filtering
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                
+                // Filter FAQs based on category
+                faqItems.forEach(item => {
+                    const itemCategories = item.getAttribute('data-categories');
+                    
+                    if (category === 'all' || itemCategories.includes(category)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // FAQ search functionality
+        const searchInput = document.querySelector('.search-box input');
+        
+        searchInput.addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        
+        // Video play functionality
+        const playButtons = document.querySelectorAll('.play-btn');
+        
+        playButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const video = this.parentElement.querySelector('video');
+                const icon = this.querySelector('i');
+                
+                if (video.paused) {
+                    video.play();
+                    icon.classList.remove('fa-play');
+                    icon.classList.add('fa-pause');
+                } else {
+                    video.pause();
+                    icon.classList.remove('fa-pause');
+                    icon.classList.add('fa-play');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

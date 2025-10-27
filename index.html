@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Strike - Ultimate Battle Royale Experience</title>
+    <link rel="stylesheet" href="style.css">
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1 class="logo-text">BLOOD STRIKE<span class="logo-dot">.</span></h1>
+            </div>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home" class="nav-link" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-users"></i> About Us</a></li>
+                    <li><a href="#preview" class="nav-link" data-section="preview"><i class="fas fa-play-circle"></i> Preview</a></li>
+                    <li><a href="#faqs" class="nav-link" data-section="faqs"><i class="fas fa-question-circle"></i> FAQs</a></li>
+                    <li>
+                        <button class="nav-btn">Play Now</button>
+                    </li>
+                </ul>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Home Section -->
+    <section id="home" class="hero active">
+        <div id="video-container">
+            <video autoplay muted loop id="hero-video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-blue-lights-in-the-dark-7797-large.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">BLOOD STRIKE</h1>
+            <p class="hero-subtitle">Enter the ultimate battle royale experience where only the strongest survive. Drop into massive maps with your squad, scavenge for weapons and gear, and fight to be the last team standing. With dynamic weather, realistic ballistics, and constantly shrinking play zones, every match is a new challenge. Rank up, unlock exclusive gear, and prove your skills in the most intense combat scenarios.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h3>Squad Play</h3>
+                    <p>Team up with friends</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Rank System</h3>
+                    <p>Climb the leaderboards</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Huge Maps</h3>
+                    <p>Explore diverse terrain</p>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <button class="hero-btn btn-primary">Download Now</button>
+                <button class="hero-btn btn-secondary">Watch Trailer</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Us Section -->
+    <section id="about" class="about-us">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title">About Blood Strike</h2>
+                <p class="about-text">Blood Strike is the ultimate battle royale experience that redefines mobile gaming. Developed by a team of passionate gamers, our mission is to deliver heart-pounding action, strategic gameplay, and stunning visuals in a free-to-play package.</p>
+                
+                <p class="about-text">Since our launch in 2022, we've been committed to creating the most engaging and balanced battle royale experience. With regular updates, new content, and a dedicated community, Blood Strike continues to evolve and set new standards for mobile gaming.</p>
+                
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">10M+</div>
+                        <div class="stat-label">Players</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Weapons</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Maps</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="carousel" id="carousel">
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Gameplay Image 1">
+                        <div class="carousel-caption">
+                            <h3>Intense Battle Royale</h3>
+                            <p>100 players fight for survival</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="image/stunning envirnoment.jpeg" alt="Gameplay Image 2">
+                        <div class="carousel-caption">
+                            <h3>Stunning Environments</h3>
+                            <p>Explore diverse landscapes</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Gameplay Image 3">
+                        <div class="carousel-caption">
+                            <h3>Weapon Customization</h3>
+                            <p>Create your perfect loadout</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Gameplay Image 4">
+                        <div class="carousel-caption">
+                            <h3>Squad Gameplay</h3>
+                            <p>Team up with friends</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="image/Ranked mode.jpeg" alt="Gameplay Image 5">
+                        <div class="carousel-caption">
+                            <h3>Ranked Mode</h3>
+                            <p>Compete for the top spot</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-arrow prev" id="prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-arrow next" id="next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="carousel-nav" id="carousel-nav">
+                    <div class="carousel-dot active" data-index="0"></div>
+                    <div class="carousel-dot" data-index="1"></div>
+                    <div class="carousel-dot" data-index="2"></div>
+                    <div class="carousel-dot" data-index="3"></div>
+                    <div class="carousel-dot" data-index="4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Preview Section -->
+    <section id="preview" class="preview">
+        <div class="preview-container">
+            <h2 class="section-title">Game Preview</h2>
+            <p class="section-subtitle">Experience the thrill of battle royale with stunning visuals and intense gameplay</p>
+            
+            <div class="preview-content">
+                <div class="preview-text">
+                    <p>Blood Strike redefines mobile battle royale with its cutting-edge graphics, realistic weapon mechanics, and immersive environments. Each match is a unique experience where strategy, skill, and teamwork determine victory.</p>
+                    
+                    <p>Our game engine delivers console-quality visuals optimized for mobile devices, with dynamic lighting, realistic physics, and detailed environments that respond to gameplay. From dense urban landscapes to open rural areas, every map offers distinct tactical opportunities.</p>
+                    
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> <span>100 players per match with last-team-standing gameplay</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Realistic ballistics and weapon customization system</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Dynamic weather system that affects gameplay</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Regular content updates with new maps, weapons, and modes</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Robust anti-cheat system for fair competitive play</span></li>
+                    </ul>
+                </div>
+                
+                <div class="preview-text">
+                    <p>The game features an extensive progression system with hundreds of cosmetic items, weapon skins, and character customization options. Our seasonal battle pass offers exclusive rewards and challenges to keep the gameplay experience fresh and engaging.</p>
+                    
+                    <p>Blood Strike's ranked mode provides a competitive environment for skilled players to test their abilities and climb the global leaderboards. With dedicated servers worldwide, we ensure low-latency gameplay regardless of your location.</p>
+                    
+                    <p>Accessibility features include customizable controls, multiple sensitivity options, and visual aids for color-blind players. We're committed to making Blood Strike enjoyable for all gamers, regardless of their experience level or physical abilities.</p>
+                </div>
+            </div>
+            
+            <!-- Video Showcase -->
+            <h3 class="section-title" style="font-size: 2.2rem; text-align: center;">Gameplay Showcase</h3>
+            <div class="video-showcase">
+                <div class="video-card">
+                    <div class="video-container">
+                        <video poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-hand-holding-a-game-control-48275-large.mp4" type="video/mp4">
+                        </video>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h4 class="video-title">Intense Squad Combat</h4>
+                        <p class="video-desc">Watch as a coordinated squad strategically maneuvers through urban terrain to claim victory in ranked play.</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-clock"></i> 4:32</span>
+                            <span><i class="fas fa-eye"></i> 2.4M views</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-container">
+                        <video poster="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-young-man-playing-video-game-48276-large.mp4" type="video/mp4">
+                        </video>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h4 class="video-title">Weapon Customization</h4>
+                        <p class="video-desc">Explore the deep weapon modification system that allows players to create their perfect loadout.</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-clock"></i> 3:15</span>
+                            <span><i class="fas fa-eye"></i> 1.8M views</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-container">
+                        <video poster="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-gamer-playing-online-48279-large.mp4" type="video/mp4">
+                        </video>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h4 class="video-title">Ranked Gameplay</h4>
+                        <p class="video-desc">High-level competitive play showcasing advanced tactics and teamwork in the ranked mode.</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-clock"></i> 5:47</span>
+                            <span><i class="fas fa-eye"></i> 3.1M views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="stats">
+                <h3 class="section-title" style="font-size: 2.2rem;">By The Numbers</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">10M+</div>
+                        <div class="stat-label">Active Players</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">94%</div>
+                        <div class="stat-label">Positive Reviews</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Weapons</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Unique Maps</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Section -->
+            <div class="cta">
+                <h3 class="cta-title">Ready to Join the Battle?</h3>
+                <p class="cta-subtitle">Download Blood Strike today and experience the ultimate mobile battle royale game</p>
+                <div class="cta-buttons">
+                    <button class="hero-btn btn-primary">Download Now</button>
+                    <button class="hero-btn btn-secondary">Watch Trailer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQs Section -->
+    <section id="faqs" class="faqs">
+        <div class="faqs-container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Find answers to common questions about Blood Strike gameplay, features, and technical support</p>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for questions or keywords...">
+            </div>
+            
+            <div class="faq-categories">
+                <button class="category-btn active">All Questions</button>
+                <button class="category-btn">Gameplay</button>
+                <button class="category-btn">Technical</button>
+                <button class="category-btn">Account</button>
+                <button class="category-btn">Payment</button>
+            </div>
+            
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        <span>What is Blood Strike and how do I play?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Blood Strike is a tactical battle royale game where 100 players compete to be the last person or team standing. You'll parachute onto a large map, scavenge for weapons and equipment, and fight against other players while avoiding the shrinking play zone.</p>
+                        <p>To play, simply download the game, create an account, and complete the tutorial. The tutorial will teach you the basic controls, combat mechanics, and game objectives.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What are the system requirements for Blood Strike?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Minimum Requirements:</strong></p>
+                        <ul>
+                            <li>Android 7.0 or iOS 12.0 and above</li>
+                            <li>3GB RAM</li>
+                            <li>2GB free storage space</li>
+                            <li>Stable internet connection</li>
+                        </ul>
+                        <p><strong>Recommended Requirements:</strong></p>
+                        <ul>
+                            <li>Android 10.0 or iOS 14.0 and above</li>
+                            <li>4GB RAM or more</li>
+                            <li>4GB free storage space</li>
+                            <li>High-speed internet connection</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does the ranking system work?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Blood Strike features a competitive ranking system with 8 tiers:</p>
+                        
+                        <table class="ranking-table">
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Division</th>
+                                    <th>RP Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Bronze</td>
+                                    <td>I - V</td>
+                                    <td>0 - 999</td>
+                                </tr>
+                                <tr>
+                                    <td>Silver</td>
+                                    <td>I - V</td>
+                                    <td>1000 - 1999</td>
+                                </tr>
+                                <tr>
+                                    <td>Gold</td>
+                                    <td>I - V</td>
+                                    <td>2000 - 2999</td>
+                                </tr>
+                                <tr>
+                                    <td>Platinum</td>
+                                    <td>I - V</td>
+                                    <td>3000 - 3999</td>
+                                </tr>
+                                <tr>
+                                    <td>Diamond</td>
+                                    <td>I - V</td>
+                                    <td>4000 - 4999</td>
+                                </tr>
+                                <tr>
+                                    <td>Master</td>
+                                    <td>I - V</td>
+                                    <td>5000 - 5999</td>
+                                </tr>
+                                <tr>
+                                    <td>Grandmaster</td>
+                                    <td>I - V</td>
+                                    <td>6000 - 6999</td>
+                                </tr>
+                                <tr class="rank-legend">
+                                    <td>Legend</td>
+                                    <td>—</td>
+                                    <td>7000+ (Top 500)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <p>Your rank is determined by your Rank Points (RP) which you earn based on your performance in ranked matches. Factors include placement, kills, assists, and damage dealt. At the end of each season, you'll receive rewards based on your highest achieved rank.</p>
+                        <p>The Legend tier is reserved for the top 500 players in each region. Unlike other tiers, Legend has no divisions and players are ranked by their RP total.</p>
+                    </div>
+                </div>
+                
+                <!-- More FAQ items would go here -->
+            </div>
+            
+            <div class="help-section">
+                <h3 class="help-title">Still Need Help?</h3>
+                <p class="help-desc">Can't find the answer you're looking for? Please contact our support team for further assistance.</p>
+                
+                <div class="contact-options">
+                    <div class="contact-option">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Support</h3>
+                        <p>support@bloodstrike.com<br>Response within 24 hours</p>
+                    </div>
+                    
+                    <div class="contact-option">
+                        <i class="fas fa-comments"></i>
+                        <h3>Live Chat</h3>
+                        <p>Available daily<br>9:00 AM - 11:00 PM UTC</p>
+                    </div>
+                    
+                    <div class="contact-option">
+                        <i class="fas fa-book"></i>
+                        <h3>Knowledge Base</h3>
+                        <p>Guides & tutorials<br>For common issues</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>About Blood Strike</h3>
+                <p>Blood Strike is the ultimate mobile battle royale experience, featuring intense combat, stunning graphics, and endless customization options.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home" class="nav-link" data-section="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#preview" class="nav-link" data-section="preview"><i class="fas fa-chevron-right"></i> Game Preview</a></li>
+                    <li><a href="#faqs" class="nav-link" data-section="faqs"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> System Requirements</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Download</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Account Support</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Payment Issues</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report a Bug</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Community Guidelines</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates, events, and exclusive content.</p>
+                <div class="footer-newsletter">
+                    <form>
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-cc-apple-pay"></i>
+                <i class="fab fa-google-pay"></i>
+            </div>
+            <p>&copy; 2023 Blood Strike. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Cookie Policy</a></p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
